@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALQUIPC - Sistema de Facturación</title>
+    <link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+    <div class="container">
+        <div id="section-login">
+            <h1>ALQUIPC</h1>
+            <h3>Iniciar Sesión</h3>
+            <div class="input-group">
+                <label>Usuario:</label>
+                <input type="text" id="loginUser">
+            </div>
+            <div class="input-group">
+                <label>Contraseña:</label>
+                <input type="password" id="loginPass">
+            </div>
+            <button onclick="login()">Entrar</button>
+            <p class="switch-text">¿No tienes cuenta? <a href="#" onclick="showRegister()">Regístrate aquí</a></p>
+        </div>
+
+        <div id="section-register" class="hidden">
+            <h3>Registro de Nuevo Usuario</h3>
+            <div class="input-group">
+                <label>Crea un Usuario:</label>
+                <input type="text" id="regUser">
+            </div>
+            <div class="input-group">
+                <label>Crea una Contraseña:</label>
+                <input type="password" id="regPass">
+            </div>
+            <button onclick="register()">Registrar</button>
+            <button class="btn-secondary" onclick="showLogin()">Volver al Login</button>
+        </div>
+
+        <div id="section-app" class="hidden">
+            <div class="user-header">
+                <p>Hola, <span id="userNameDisplay"></span> | <a href="#" onclick="logout()">Cerrar Sesión</a></p>
+            </div>
+            <h2>Facturación de Servicios</h2>
+            
+            <div class="input-group">
+                <label>Número de Equipos (Mín. 2):</label>
+                <input type="number" id="cantidadEquipos" min="2" value="2">
+            </div>
+            <div class="input-group">
+                <label>Días Iniciales:</label>
+                <input type="number" id="diasIniciales" min="1" value="1">
+            </div>
+            <div class="input-group">
+                <label>Días Adicionales:</label>
+                <input type="number" id="diasAdicionales" min="0" value="0">
+            </div>
+            <div class="input-group">
+                <label>Opción de Alquiler:</label>
+                <select id="tipoAlquiler">
+                    <option value="1">Dentro de la ciudad (Estándar)</option>
+                    <option value="2">Fuera de la ciudad (+5% domicilio)</option>
+                    <option value="3">Dentro del establecimiento (-5% descuento)</option>
+                </select>
+            </div>
+            <button onclick="generarFactura()">Generar Factura Digital</button>
+
+            <div id="factura" class="invoice-card hidden">
+                <h3>Resumen de Factura</h3>
+                <div id="detalleFactura"></div>
+                <p class="eco-msg"> Recibo ecológico enviado vía e-mail.</p>
+            </div>
+        </div>
+    </div>
+    <script src="tb.js"></script>
+</body>
+</html>

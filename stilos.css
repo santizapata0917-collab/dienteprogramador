@@ -1,0 +1,57 @@
+:root {
+    --primary: #27ae60;
+    --dark: #2c3e50;
+    --light: #f4f7f6;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--light);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 450px;
+}
+
+.hidden { display: none; }
+
+h1, h2, h3 { text-align: center; color: var(--dark); }
+
+.input-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.btn-secondary { background: var(--dark); }
+
+.switch-text { text-align: center; font-size: 14px; margin-top: 15px; }
+
+.user-header { font-size: 13px; text-align: right; margin-bottom: 20px; color: #666; }
+
+.invoice-card {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px dashed var(--primary);
+    background: #f9fffb;
+}
+
+.eco-msg { font-size: 12px; color: var(--primary); text-align: center; margin-top: 10px; }
